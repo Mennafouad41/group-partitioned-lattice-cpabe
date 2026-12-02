@@ -1,15 +1,15 @@
-# Group-partitioned lattice CP-ABE: code and benchmarks
+# GPLCP-ABE: code and benchmarks
 
-Code and raw results for the paper **"A Novel Zero-Trust Communication Protocol for Data Access Control in Medical Metaverse Applications"** (Fouad, Taha, Kotb).
+Code and raw results for the paper "Zero-Trust Attribute-Based Data Access Control Protocol for Medical Metaverse Applications" (Fouad, Taha, Kotb).
 
-This is a research prototype. The scheme is a group-partitioned lattice CP-ABE built on top of the Zhang-Zhang scheme as implemented in PALISADE-ABE. The security argument is in the paper and its supplementary material.
+This is a research prototype. The proposed GPLCP-ABE (group-partitioned lattice CP-ABE) scheme is built on top of the Zhang-Zhang scheme as implemented in PALISADE-ABE. The security argument is in the paper and its supplementary material.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `lattice_daemon3.cpp` | The scheme code (group-wise additive sharing, G groups, default relation). |
-| `tree_bench.cpp` | Benchmark on the policies of a tree file. Runs the baseline (Zhang-Zhang = the same code with G = 1) and our scheme (G = 4). |
+| `tree_bench.cpp` | Benchmark on the policies of a tree file. Runs the baseline (Zhang-Zhang = the same code with G = 1) and GPLCP-ABE (G = 4). |
 | `tree_med32.txt` | The medical-metaverse access tree: 16 policies, 32 attribute positions, 4 groups. |
 | `tree_results_1794476410.csv` | Results used in Table 2 (mean over the 16 policies). The other `tree_results_*.csv` files are earlier runs. |
 | `hybrid_tree_bench.cpp`, `hybrid_tree_bench.py` | Benchmark of the pairing-based TKN20 and AC17 (FAME) on the same tree. |
@@ -18,11 +18,11 @@ This is a research prototype. The scheme is a group-partitioned lattice CP-ABE b
 
 ## Requirements
 
-* [PALISADE-ABE](https://gitlab.com/palisade) installed in `/usr/local` (headers in `/usr/local/include/palisade-abe`, `/usr/local/include/palisade`, `/usr/local/include/palisade/core`).
-* For the pairing benchmark: the Hybrid-PQ-CP-ABE-Library, built in `~/Hybrid-PQ-CP-ABE-Library`.
-* g++ with C++17. Tested on Ubuntu (WSL2).
+- [PALISADE-ABE](https://gitlab.com/palisade) installed in `/usr/local` (headers in `/usr/local/include/palisade-abe`, `/usr/local/include/palisade`, `/usr/local/include/palisade/core`).
+- For the pairing benchmark: the Hybrid-PQ-CP-ABE-Library, built in `~/Hybrid-PQ-CP-ABE-Library`.
+- g++ with C++17. Tested on Ubuntu (WSL2).
 
-## Lattice benchmark (baseline vs. our scheme)
+## Lattice benchmark (baseline vs. GPLCP-ABE)
 
 ```
 g++ -O2 -std=c++17 -o tree_bench \
@@ -43,12 +43,14 @@ g++ -O2 -std=c++17 -I$LIB/include hybrid_tree_bench.cpp -L$LIB/lib -lhybrid-pq-c
 
 It writes `hybrid_results_<time>.csv`.
 
-## Results reported in the paper (mean over the 16 policies, ms; ciphertext in KB)
+## Results reported in the paper
+
+Mean over the 16 policies, in ms; ciphertext in KB.
 
 | Scheme | KeyGen | Enc | Dec | Ciphertext |
 |---|---|---|---|---|
 | Baseline (Zhang-Zhang, PALISADE-ABE) | 629 | 545 | 6.5 | 40,089 |
-| Ours | 1,034 | 380 | 5.0 | 27,804 |
+| **GPLCP-ABE** | 1,034 | 380 | 5.0 | 27,804 |
 | TKN20 (pairing) | 151 | 92 | 25.9 | 5.0 |
 | AC17 (pairing) | 70 | 86 | 49.0 | 11.6 |
 
