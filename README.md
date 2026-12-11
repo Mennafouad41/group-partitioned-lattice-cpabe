@@ -1,6 +1,6 @@
 # GPLCP-ABE: code and benchmarks
 
-Code and raw results for the paper "Zero-Trust Attribute-Based Data Access Control Protocol for Medical Metaverse Applications" (Fouad, Taha, Kotb).
+Code and raw results for the paper "Zero-Trust Attribute-Based Data Access Control Protocol for Medical Metaverse Applications".
 
 This is a research prototype. The proposed GPLCP-ABE (group-partitioned lattice CP-ABE) scheme is built on top of the Zhang-Zhang scheme as implemented in PALISADE-ABE. The security argument is in the paper and its supplementary material.
 
