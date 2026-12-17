@@ -583,6 +583,8 @@ int main(int argc, char* argv[]) {
     return 1;
   }
   pair<usint, usint> rb = CPABEMinRingSizeMap.at(make_pair(HEStd_128_classic, ell));
+  if (const char* e = getenv("RING")) rb.first = (usint)atoi(e);  // override ring size n, q is re-derived by MakeParams
+  cout << "ring size n = " << rb.first << ", radix = " << rb.second << "\n";
   mt19937 rng(12345);
 
   cout << "Building schemes (ell=" << ell << ", G=" << G << ", reps=" << reps << ") ...\n";
@@ -593,7 +595,7 @@ int main(int argc, char* argv[]) {
   cout << "setup_ms baseline=" << Us(a0, a1) / 1000.0 << " optimized=" << Us(a1, a2) / 1000.0 << "\n";
 
   time_t stamp = time(nullptr);
-  string outName = "tree_results_" + to_string((long long)stamp) + ".csv";
+  string outName = "tree_results_n" + to_string(rb.first) + "_" + to_string((long long)stamp) + ".csv";
   ofstream csv(outName);
   string head = "policy,clauses,attrs_used,groups_in_clause0,scheme,keygen_ms,enc_ms_all_clauses,dec_ms,ct_vectors,ct_KB,decrypt_ok,wrong_user_rejected";
   csv << head << "\n";
